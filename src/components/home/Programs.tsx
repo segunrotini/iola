@@ -6,6 +6,7 @@ import {
   Brain,
   CircleCheck,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Programs = () => {
   return (
@@ -82,7 +83,11 @@ const Programs = () => {
                 ]}
               />
 
-              <EnrollButton color="bg-[#003B5C]" text="Enroll in Tech Track" />
+              <EnrollButton
+                color="bg-[#003B5C]"
+                text="Enroll in Tech Track"
+                program="Technology, Coding & Digital Skills"
+              />
             </div>
           </div>
 
@@ -104,6 +109,7 @@ const Programs = () => {
             levels={["Level 1", "Level 2", "Level 3"]}
             button="Enroll in Literacy Track"
             buttonColor="bg-[#108477]"
+            program="Language & Literacy"
           />
 
           {/* MODULE 4 */}
@@ -122,6 +128,7 @@ const Programs = () => {
             levels={["Level 1"]}
             button="Enroll in Christian Track"
             buttonColor="bg-[#E98500]"
+            program="Christian Learning"
           />
 
           {/* MODULE 3 */}
@@ -142,6 +149,7 @@ const Programs = () => {
             levels={["Level 1"]}
             button="Enroll in Islamic Track"
             buttonColor="bg-[#38328F]"
+            program="Islamic Learning"
           />
 
           {/* MODULE 5 */}
@@ -162,6 +170,7 @@ const Programs = () => {
             levels={["Level 1"]}
             button="Enroll in STEM Track"
             buttonColor="bg-[#109D91]"
+            program="STEM & Logical Reasoning"
           />
         </div>
       </div>
@@ -182,6 +191,7 @@ type ProgramCardProps = {
   levels: string[];
   button: string;
   buttonColor: string;
+  program: string;
 };
 
 const ProgramCard = ({
@@ -197,6 +207,7 @@ const ProgramCard = ({
   levels,
   button,
   buttonColor,
+  program,
 }: ProgramCardProps) => {
   return (
     <div className="overflow-hidden rounded-xl border border-[#D9E2E8] bg-white shadow-sm">
@@ -259,7 +270,7 @@ const ProgramCard = ({
           </div>
         ))}
 
-        <EnrollButton color={buttonColor} text={button} />
+        <EnrollButton color={buttonColor} text={button} program={program} />
       </div>
     </div>
   );
@@ -299,17 +310,24 @@ const ProgramGroup = ({
 const EnrollButton = ({
   color,
   text,
+  program,
 }: {
   color: string;
   text: string;
+  program: string;
 }) => {
   return (
-    <button
-      className={`mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-bold text-white transition hover:opacity-90 ${color}`}
+    <Link
+      to={{
+        pathname: "/admissions",
+        search: `?program=${encodeURIComponent(program)}`,
+        hash: "#admissions-inquiry",
+      }}
+      className={`mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-bold text-white transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087bae] ${color}`}
     >
       {text}
-      <span>›</span>
-    </button>
+      <span aria-hidden="true">›</span>
+    </Link>
   );
 };
 

@@ -75,7 +75,7 @@ function Footer() {
               >
                 <Phone size={13} className="shrink-0 text-[#079BC2]" />
                 <span>
-                  08124526982
+                08122452692,
                   <br />
                   08141570784
                 </span>
@@ -113,9 +113,6 @@ function Footer() {
                 Terms of Service
               </a>
 
-              <a href="#student-portal" className="hover:text-white">
-                Student Portal
-              </a>
             </div>
           </div>
         </div>

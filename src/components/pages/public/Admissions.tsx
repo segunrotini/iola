@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect } from "react";
 import TopBar from "../../home/topbar";
 import Navbar from "../../home/Nav";
 import Footer from "../../home/Footer";
@@ -11,6 +12,20 @@ import AdmissionsCTA from "../../home/AdmissionsCTA";
 
 function Admissions() {
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (window.location.hash !== "#admissions-inquiry") return;
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("admissions-inquiry")?.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [shouldReduceMotion]);
+
   const sections = [
     { id: "admissions-roadmap", Component: AdmissionsRoadmap },
     { id: "academic-inquiry", Component: AcademicInquiry },

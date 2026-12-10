@@ -58,13 +58,13 @@ function AdmissionSection() {
                   Call / WhatsApp
                 </p>
                 <p className="text-sm font-bold text-white">
-                  08124526982 / 08141570784
+                08122452692 / 08141570784
                 </p>
               </div>
             </div>
 
             <a
-              href="tel:+2348124526982"
+              href="tel:+2348122452692"
               className="min-h-11 rounded-md bg-white px-4 py-2 text-sm font-bold text-[#073B63] transition hover:bg-[#EAF8FC]"
             >
               Call Now

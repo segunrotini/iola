@@ -48,7 +48,7 @@ function AcademyAdmissionsAssistance() {
 
           <div className="flex w-full flex-col gap-3 sm:flex-row lg:w-auto lg:shrink-0">
             <a
-              href="https://wa.me/2348124526982"
+              href="https://wa.me/2348122452692"
               className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#00254D] transition-colors hover:bg-[#EAF3FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#00254D] sm:flex-none"
             >
               <MessageSquareText size={17} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   CalendarDays,
@@ -8,17 +8,100 @@ import {
   Phone,
   UserRound,
 } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import advisorPhoto from "../../assets/parent1.png";
-import classroomPhoto from "../../assets/student.png";
+import classroomPhoto from "../../assets/student.jpg";
+
+const defaultProgram = "Technology, Coding & Digital Skills";
+const programOptions = [
+  defaultProgram,
+  "Language & Literacy",
+  "Islamic Learning",
+  "Christian Learning",
+  "STEM & Logical Reasoning",
+] as const;
 
 function AcademicInquiry() {
+  const location = useLocation();
   const [submissionNotice, setSubmissionNotice] = useState("");
+  const [selectedProgram, setSelectedProgram] = useState<string>(() => {
+    const requestedProgram = new URLSearchParams(location.search).get("program");
+    return programOptions.find((program) => program === requestedProgram) ?? defaultProgram;
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionNoticeType, setSubmissionNoticeType] = useState<
+    "success" | "error"
+  >("success");
+  const submissionInProgress = useRef(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmissionNotice(
-      "Your form passed the required-field checks, but this website is not connected to an application service. Please contact the admissions desk by WhatsApp or email to complete your inquiry.",
-    );
+
+    if (submissionInProgress.current) {
+      return;
+    }
+
+    const apiBaseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "");
+
+    if (!apiBaseUrl) {
+      setSubmissionNoticeType("error");
+      setSubmissionNotice(
+        "Online enquiries are not configured right now. Please contact us directly.",
+      );
+      return;
+    }
+
+    submissionInProgress.current = true;
+    setIsSubmitting(true);
+    setSubmissionNotice("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(`${apiBaseUrl}/api/enquiries`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          fullName: formData.get("name"),
+          email: formData.get("email"),
+          whatsappPhone: formData.get("phone"),
+          ageGroup: formData.get("age-group"),
+          programInterest: formData.get("program"),
+          learningMode: formData.get("learning-mode"),
+          goals: formData.get("goals"),
+        }),
+      });
+
+      if (response.status === 201) {
+        form.reset();
+        setSelectedProgram(defaultProgram);
+        setSubmissionNoticeType("success");
+        setSubmissionNotice(
+          "Your enquiry has been submitted successfully. Our admissions team will be in touch.",
+        );
+      } else if (response.status === 400) {
+        setSubmissionNoticeType("error");
+        setSubmissionNotice(
+          "Please check the required fields and try submitting the form again.",
+        );
+      } else {
+        setSubmissionNoticeType("error");
+        setSubmissionNotice(
+          "We couldn't submit your enquiry right now. Please try again later.",
+        );
+      }
+    } catch {
+      setSubmissionNoticeType("error");
+      setSubmissionNotice(
+        "We couldn't reach the enquiry service. Please check your connection and try again.",
+      );
+    } finally {
+      submissionInProgress.current = false;
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -170,14 +253,13 @@ function AcademicInquiry() {
               <select
                 id="program-interest"
                 name="program"
-                defaultValue="Technology, Coding & Digital Skills"
+                value={selectedProgram}
+                onChange={(event) => setSelectedProgram(event.target.value)}
                 className="h-11 w-full rounded-md border border-transparent bg-[#F0F2FF] px-3 text-sm text-[#173B61] outline-none focus:border-[#087BAE] focus:ring-2 focus:ring-[#087BAE]/20"
               >
-                <option>Technology, Coding &amp; Digital Skills</option>
-                <option>Language &amp; Literacy</option>
-                <option>Islamic Learning</option>
-                <option>Christian Learning</option>
-                <option>STEM &amp; Logical Reasoning</option>
+                {programOptions.map((program) => (
+                  <option key={program}>{program}</option>
+                ))}
               </select>
             </div>
 
@@ -243,10 +325,14 @@ function AcademicInquiry() {
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
               <button
                 type="submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
                 className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#087BAE] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#066995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#073B63] focus-visible:ring-offset-2 sm:max-w-[260px] sm:flex-1"
               >
-                Request Free Academic Consultation
-                <ArrowRight size={16} aria-hidden="true" />
+                {isSubmitting
+                  ? "Submitting..."
+                  : "Request Free Academic Consultation"}
+                {!isSubmitting && <ArrowRight size={16} aria-hidden="true" />}
               </button>
               <p className="text-xs leading-4 text-[#4B5563]">
                 No fee required. Response via WhatsApp &amp; email.
@@ -254,8 +340,12 @@ function AcademicInquiry() {
             </div>
             {submissionNotice && (
               <p
-                role="status"
-                className="rounded-md border border-[#C8E8E3] bg-[#EFFBF8] p-3 text-sm leading-5 text-[#075C55]"
+                role={submissionNoticeType === "error" ? "alert" : "status"}
+                className={`rounded-md border p-3 text-sm leading-5 ${
+                  submissionNoticeType === "success"
+                    ? "border-[#C8E8E3] bg-[#EFFBF8] text-[#075C55]"
+                    : "border-red-200 bg-red-50 text-red-800"
+                }`}
               >
                 {submissionNotice}
               </p>

@@ -8,15 +8,15 @@ import {
     <section id="heritage" className="bg-[#EEF0FF] py-12 sm:py-16">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-10">
         <div className="relative">
-          <div className="h-[330px] overflow-hidden rounded-xl border border-[#E0E5F2] bg-white shadow-sm sm:h-[380px]">
+          <div className="h-82.5 overflow-hidden rounded-xl border border-[#E0E5F2] bg-white shadow-sm sm:h-95">
             <img
               src="/hybrid-campus.jpg"
-              alt="IOLA Hybrid Campus"
+              alt="Learners collaborating around a laptop in a bright study space"
               className="h-full w-full object-cover"
             />
           </div>
 
-          <div className="absolute -bottom-5 left-1/2 flex w-[220px] -translate-x-1/2 items-center gap-3 rounded-xl bg-[#073B63] px-4 py-3 text-white shadow-xl sm:left-auto sm:right-[-15px] sm:translate-x-0">
+          <div className="absolute -bottom-5 left-1/2 flex w-55 -translate-x-1/2 items-center gap-3 rounded-xl bg-[#073B63] px-4 py-3 text-white shadow-xl sm:left-auto sm:right-[-15px] sm:translate-x-0">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0B5D8F]">
               <Building2 size={18} className="text-[#75DDF0]" />
             </div>

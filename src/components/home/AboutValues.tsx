@@ -2,7 +2,7 @@ import {
   Microscope,
   HandHeart,
   UsersRound,
-  Infinity,
+  Infinity as InfinityIcon,
 } from "lucide-react";
 
 const values = [
@@ -32,7 +32,7 @@ const values = [
   },
   {
     number: "04",
-    icon: Infinity,
+    icon: InfinityIcon,
     title: "Global Inclusivity & Lifelong Learning",
     description:
       "Curricula designed for youth, working professionals, and curious elders across continents, creating a truly borderless learning family.",
@@ -99,7 +99,7 @@ function AboutValues() {
                     )}
 
                     {value.number === "04" && (
-                      <Infinity size={14} className="mr-2" />
+                      <InfinityIcon size={14} className="mr-2" />
                     )}
 
                     {value.badge}

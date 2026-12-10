@@ -61,6 +61,10 @@ function AboutLeadership() {
             Seasoned educators, technologists, and ethicists dedicated to
             cultivating holistic brilliance in every learner.
           </p>
+          <p className="max-w-lg text-xs leading-5 text-[#64748B]">
+            Portraits are illustrative avatars, not photographs of the named
+            team members.
+          </p>
         </div>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -77,7 +81,7 @@ function AboutLeadership() {
                 {member.image ? (
                   <img
                     src={member.image}
-                    alt={member.name}
+                    alt={`Illustrative avatar for ${member.role}`}
                     className="h-full w-full object-cover"
                   />
                 ) : (

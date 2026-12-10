@@ -5,7 +5,7 @@ import {
     MessageCircle,
     Star,
 } from "lucide-react";
-import student from "../../assets/student.png";
+import student from "../../assets/student.jpg";
 
 const Hero = () => {
     return (
@@ -22,7 +22,7 @@ const Hero = () => {
                             Learn • Build Skills • Grow Your Future
                         </p>
 
-                        <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-tight text-[#073B63] sm:text-5xl lg:text-6xl">
+                        <h1 className="max-w-2xl text-[clamp(1.875rem,8vw,3rem)] font-extrabold leading-[1.05] tracking-tight text-[#073B63] sm:text-5xl lg:text-5xl xl:text-6xl">
                             QUALITY ONLINE
                             <br />
                             LEARNING FOR A
@@ -41,7 +41,7 @@ const Hero = () => {
                         <div className="mt-7 flex flex-wrap gap-3">
                             <a
                                 href="#programs"
-                                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#073B63] px-5 py-3 text-base font-semibold text-white shadow-md transition hover:bg-[#052E4E]"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#073B63] px-5 py-3 text-base font-semibold text-white shadow-md transition hover:bg-[#052E4E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087bae]"
                             >
                                 Explore Our Programs
                                 <ArrowRight size={16} />
@@ -49,7 +49,7 @@ const Hero = () => {
 
                             <a
                                 href="#admissions"
-                                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#C9DCE5] bg-white px-5 py-3 text-base font-semibold text-[#073B63] transition hover:bg-[#F5FAFC]"
+                                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#C9DCE5] bg-white px-5 py-3 text-base font-semibold text-[#073B63] transition hover:bg-[#F5FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087bae]"
                             >
                                 <MessageCircle size={16} />
                                 Talk to Admissions
@@ -57,28 +57,28 @@ const Hero = () => {
                         </div>
 
                         <div className="mt-9 grid max-w-xl grid-cols-3 divide-x divide-[#D8E7ED]">
-                            <div className="pr-4">
-                                <p className="text-xl font-extrabold text-[#0E3B68]">100%</p>
-                                <p className="text-xs font-medium leading-5 text-[#64748B] sm:text-sm">
+                            <div className="pr-2 sm:pr-4">
+                                <p className="text-[15px] font-extrabold leading-tight text-[#0E3B68] sm:text-xl">100%</p>
+                                <p className="text-[11px] font-medium leading-5 text-[#64748B] sm:text-sm">
                                     Faith-Friendly Content
                                 </p>
                             </div>
 
-                            <div className="px-4">
-                                <p className="text-xl font-extrabold text-[#079BC2]">
+                            <div className="px-2 sm:px-4">
+                                <p className="text-[15px] font-extrabold leading-tight text-[#079BC2] sm:text-xl">
                                     Age 5 to <br />
                                     Adults
                                 </p>
-                                <p className="text-xs font-medium leading-5 text-[#64748B] sm:text-sm">
+                                <p className="text-[11px] font-medium leading-5 text-[#64748B] sm:text-sm">
                                     Tailored Curriculum
                                 </p>
                             </div>
 
-                            <div className="pl-4">
-                                <p className="text-xl font-extrabold text-[#079BC2]">
+                            <div className="pl-2 sm:pl-4">
+                                <p className="text-[15px] font-extrabold leading-tight text-[#079BC2] sm:text-xl">
                                     Interactive
                                 </p>
-                                <p className="text-xs font-medium leading-5 text-[#64748B] sm:text-sm">
+                                <p className="text-[11px] font-medium leading-5 text-[#64748B] sm:text-sm">
                                     Hands-On Projects
                                 </p>
                             </div>
@@ -109,12 +109,12 @@ const Hero = () => {
                             <div className="overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl">
                                 <img
                                     src={student}
-                                    alt="student"
+                                    alt="Students and an instructor learning together around a laptop"
                                     className="h-[330px] w-full object-cover sm:h-[400px]"
                                 />
 
                                 <div className="absolute bottom-5 left-5 right-5 rounded-xl bg-[#073B63]/90 p-4 text-white backdrop-blur-sm">
-                                    <div className="flex items-start justify-between gap-4">
+                                    <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-4">
                                         <div>
                                             <p className="text-sm font-bold">
                                                 Empowering Next-Gen Learners
@@ -126,7 +126,7 @@ const Hero = () => {
                                             </p>
                                         </div>
 
-                                        <div                                         className="shrink-0 rounded-md bg-[#22D3EE66] px-2 py-1 text-xs font-semibold text-[#B8F3FC]">
+                                        <div className="shrink-0 rounded-md bg-[#22D3EE66] px-2 py-1 text-xs font-semibold text-[#B8F3FC]">
                                             Active Cohort 2025
                                         </div>
                                     </div>

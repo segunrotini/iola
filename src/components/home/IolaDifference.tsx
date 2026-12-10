@@ -62,7 +62,12 @@ function IolaDifference() {
           </p>
         </header>
 
-        <div className="mt-7 overflow-x-auto rounded-xl border border-[#DDE3F1] bg-white shadow-sm">
+        <div
+          role="region"
+          aria-label="Comparison of IOLA with traditional schooling and online courses"
+          tabIndex={0}
+          className="mt-7 overflow-x-auto overscroll-x-contain rounded-xl border border-[#DDE3F1] bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087BAE]"
+        >
           <table className="w-full min-w-[780px] border-collapse text-left">
             <thead>
               <tr className="bg-[#052D55] text-white">

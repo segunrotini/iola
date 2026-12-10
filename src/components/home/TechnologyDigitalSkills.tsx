@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   UsersRound,
 } from "lucide-react";
-import classroomImage from "../../assets/student.png";
+import classroomImage from "../../assets/student.jpg";
 
 const learnerTracks = [
   {
